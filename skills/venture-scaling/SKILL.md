@@ -2,7 +2,7 @@
 name: venture-scaling
 description: Decide whether a venture is ready to scale and run it with discipline once it is - scale-readiness checks, quarterly OKRs, a weekly and monthly operating cadence, hire-or-automate decisions, and expansion planning for new segments or markets. Use when the user asks about scaling, growth planning, OKRs, operating rhythm, when to hire, organisational design for an AI-native company, expanding to a new market, or mentions توسيع المشروع, النمو, الأهداف والنتائج الرئيسة, التوظيف, التوسع في أسواق جديدة. Works in Arabic and English. Includes an OKR and operating-cadence template in both languages.
 license: MIT
-compatibility: No scripts. Pairs with the financial-modeling and agent-operations skills.
+compatibility: No scripts. Pairs with the financial-modeling, agent-operations and venture-operations skills; venture-operations holds the operating model, decision rights and review records.
 metadata:
   author: malenezi
   version: "1.0.0"

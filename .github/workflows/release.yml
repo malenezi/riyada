@@ -1,0 +1,51 @@
+name: Release
+
+# Push a tag such as v1.1.0 to publish downloadable skill bundles.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag matches the plugin version
+        run: |
+          version=$(python -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version"; exit 1
+          fi
+      - name: Checks and tests
+        run: |
+          pip install openpyxl
+          python tools/sync_assets.py --check
+          python tools/validate.py
+          python -m unittest discover -s tests
+      - name: Build and verify bundles
+        run: python tools/build_dist.py --check
+      - name: Release notes from the changelog
+        run: |
+          python - <<'PY'
+          import os, re
+          version = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## " + re.escape(version) + r"\b.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+          notes = (m.group(1).strip() if m else "See CHANGELOG.md.") + (
+              "\n\n**Downloads:** one zip per skill for upload to Claude apps, and "
+              f"`riyada-{version}.zip` with everything for founders who do not use git. "
+              "Checksums are in `SHA256SUMS`.")
+          open("release-notes.md", "w", encoding="utf-8").write(notes)
+          PY
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS \
+            --title "Riyada $GITHUB_REF_NAME" --notes-file release-notes.md

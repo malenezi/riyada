@@ -4,6 +4,11 @@ Mawja is a fictional company used to show a completed context pack.
 
 - **Owner:** Noura (co-founder, product)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 180 days
+- **Confidentiality:** internal
+- **Applies to:** All agents
+- **Source of truth:** Pitch deck and docs/brand.md
 
 ## Company
 
@@ -38,3 +43,9 @@ Mawja tells independent café owners what to reorder from each supplier every mo
 - **We say:** "You are 6 litres short on milk for Thursday." / «ينقصك 6 لترات حليب ليوم الخميس.»
 - **We never say:** "AI-powered", "revolutionary", or any promise of a specific saving in riyals
 - **Languages:** Arabic leads in customer messages; English on request
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

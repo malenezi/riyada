@@ -2,6 +2,11 @@
 
 - **Owner:** Faisal (co-founder, sales)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 90 days
+- **Confidentiality:** internal
+- **Applies to:** Onboarding agent, support agent, founders
+- **Source of truth:** CRM
 
 ## Ideal customer
 
@@ -46,3 +51,9 @@
 ## Words customers use
 
 Customers say "الطلبية" (the order) and "النواقص" (what is missing), not "inventory" or "replenishment". In English they say "the order list".
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

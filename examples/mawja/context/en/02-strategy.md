@@ -2,6 +2,11 @@
 
 - **Owner:** Noura (co-founder, product)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 30 days
+- **Confidentiality:** internal
+- **Applies to:** All agents
+- **Source of truth:** Founders' quarterly plan
 
 ## Objectives this quarter
 
@@ -25,3 +30,9 @@
 - **North-star metric:** branches that accept at least 5 order suggestions a week
 - **Guardrails:** stock-out reports per branch per week must not rise; support replies within 2 working hours
 - **Measure agents by:** onboarded branches that reach the north-star threshold within 14 days, not messages sent
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

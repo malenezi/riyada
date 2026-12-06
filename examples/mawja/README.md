@@ -41,3 +41,19 @@ python shared/scripts/build_model.py examples/mawja/assumptions.json --out examp
 ```
 
 Try removing the funding entry from the assumptions and rebuilding: the script reports that cash runs out and exits with status 1 · جرّب حذف بند التمويل من الافتراضات ثم أعد البناء: سيبلغك البرنامج بنفاد النقد ويعيد رمز الخطأ 1.
+
+## Decisions · القرارات
+
+Decision records in [English](decisions/en/) and [Arabic](decisions/ar/), each passing the decision linter, with a generated register ([EN](decisions/register.en.md) · [AR](decisions/register.ar.md)) · سجلات قرارات باللغتين تجتاز فاحص القرارات، مع سجل قرارات مولَّد:
+
+```bash
+python shared/scripts/decision_lint.py examples/mawja/decisions/en --register examples/mawja/decisions/register.en.md
+```
+
+## AI operating costs · كلفة التشغيل بالذكاء الاصطناعي
+
+[assumptions.ai.json](assumptions.ai.json) adds an `ai_operations` block and five scenarios to the same plan. Output: [model-ai.en.md](model-ai.en.md) · [model-ai.ar.md](model-ai.ar.md). It shows cost per successful outcome, margin after AI costs, and how a human-intensive operation would push cash below zero · يضيف الملف كلفة التشغيل بالذكاء الاصطناعي وخمسة سيناريوهات إلى الخطة نفسها، ويُظهر كلفة النتيجة الناجحة والهامش بعد كلفة الذكاء الاصطناعي، وكيف يدفع التشغيل البشري الكثيف النقد إلى ما دون الصفر.
+
+## Agent evaluation · تقييم الوكيل
+
+An illustrative evaluation of the support agent: [report](../../evaluations/reports/mawja-support.en.md) · [التقرير](../../evaluations/reports/mawja-support.ar.md). The responses were written by hand to show the format, including two deliberate failures; they are not output from a real agent · الاستجابات مكتوبة يدويًا لعرض الصيغة، وتتضمن إخفاقين متعمَّدين، وليست مخرجات وكيل حقيقي.

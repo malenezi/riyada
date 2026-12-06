@@ -24,10 +24,14 @@ ASSETS = {
     "venture-scaling": ["templates/scaling/*"],
     "founder-context": ["context/0*.md", "context/CLAUDE.template.*.md"],
     "agent-operations": ["templates/agents/*"],
+    "agent-evaluation": ["templates/evaluation/*", "templates/agents/eval-rubric.*"],
+    "venture-operations": ["templates/operations/*", "templates/decisions/*"],
 }
 SCRIPTS = {
     "financial-modeling": ["build_model.py"],
-    "founder-context": ["context_lint.py"],
+    "founder-context": ["context_lint.py", "init_context.py"],
+    "agent-evaluation": ["eval_runner.py"],
+    "venture-operations": ["decision_lint.py", "context_lint.py"],
 }
 
 

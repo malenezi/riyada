@@ -60,6 +60,52 @@ The thresholds are rules of thumb, not standards. Compare with businesses of the
 - `acquisition_cost_per_customer`: all sales and marketing spend for a period divided by customers won in it, including the cost of sales time.
 - Annual churn to monthly: `1 - (1 - annual) ^ (1/12)`. Annual growth to monthly: `(1 + annual) ^ (1/12) - 1`.
 
+## AI operating costs
+
+Add this block when agents do part of the work that customers pay for. Without it the model behaves exactly as before.
+
+```json
+"ai_operations": {
+  "tasks_per_customer_month": 40,
+  "task_success_rate": 0.93,
+  "inference_cost_per_task": 0.6,
+  "inference_cost_change_monthly": -0.01,
+  "tool_cost_per_task": 0.05,
+  "review_share": 0.1,
+  "review_minutes_per_task": 3,
+  "human_cost_per_hour": 60,
+  "manual_share": 0.0,
+  "manual_minutes_per_task": 0,
+  "manual_success_rate": 1.0,
+  "platform_cost_month": 1200,
+  "evaluation_cost_month": 1500,
+  "automation_build": [{ "month": 2, "amount": 20000, "label": "Agent build" }]
+}
+```
+
+| Line | Calculation | Where it lands |
+|---|---|---|
+| Tasks | customers x tasks per customer | |
+| Successful tasks | agent tasks x success rate + manual tasks x manual success rate | |
+| AI execution cost | agent tasks x (inference cost, changing monthly, + tool cost) + human hours x hourly cost, where human hours = agent tasks x review share x review minutes + manual tasks x manual minutes | Cost of revenue, so gross margin is after AI |
+| AI fixed cost | platform + evaluation and maintenance + automation build in its month | Operating costs |
+| Cost per successful outcome | AI execution cost / successful tasks (and a second figure that adds platform and evaluation) | Summary |
+
+Only the first three fields are required. `gross_margin` now means margin before AI execution costs: if earlier models folded inference into it, raise it when adding this block. Failed tasks are paid for and produce nothing; rework they cause is not modelled, so a low success rate deserves a cautious review share.
+
+Operating modes are scenarios. Human-intensive: high `manual_share` and `review_share`. Hybrid: the base plan. Agent-intensive: low `review_share`. The comparison table shows how CPSO, margin and cash differ.
+
+## Scenarios and sensitivity
+
+```json
+"scenarios": {
+  "downside": { "new_customer_growth": 0.05, "monthly_churn": 0.035 },
+  "agent-intensive": { "ai_operations": { "review_share": 0.03 } }
+}
+```
+
+Each scenario overrides top-level fields, or fields inside `ai_operations`, and is built in full. The summary compares revenue in the final month, final-year gross margin, lowest cash, the first negative cash month, break-even and CPSO. A sensitivity table, always included (turn it off with `--no-sensitivity`), moves each main driver 20% in each direction with the rest at plan. The workbook carries the base plan only; build a scenario's workbook by copying the overrides into its own file.
+
 ## Checks the script runs
 
 | Check | Triggers when | Blocking |
@@ -70,9 +116,13 @@ The thresholds are rules of thumb, not standards. Compare with businesses of the
 | Thin unit economics | lifetime value below 3 x acquisition cost | No |
 | Slow payback | payback above 18 months | No |
 | Sustained high growth | new-customer growth above 10% a month | No |
-| Margin too good | gross margin above 90% | No |
+| Margin too good | gross margin above 90%, when there is no `ai_operations` block | No |
 | Free acquisition | acquisition cost is 0 | No |
 | Market cross-check | always: prints final customers and revenue to compare with SOM | No |
+| AI margin compression | AI execution costs cut final-year gross margin by more than 10 points (rule of thumb) | No |
+| Negative margin after AI | final-year gross margin after AI costs below zero | Yes |
+| Optimistic inference decline | inference cost assumed to fall more than 5% a month | No |
+| Low agent success | agent task success below 80% | No |
 
 ## Adapting to other business types
 
