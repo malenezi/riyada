@@ -5,7 +5,7 @@ license: MIT
 compatibility: The bundled script needs Python 3.9+. The Excel workbook needs openpyxl; without it the script still writes the summary and CSV.
 metadata:
   author: malenezi
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Financial modelling
@@ -23,8 +23,9 @@ A founder's model answers three questions: does each customer make money, when d
 
    This writes `model.md` (summary and checks), `model.csv` (monthly figures) and `model.xlsx` (formulas driven by the Assumptions sheet; inputs are shaded).
 3. **Read the checks.** The script prints warnings; a `BLOCKING` line means cash runs out and the exit status is 1. Fix the plan, not the warning: move a hire, change the funding month, or lower growth.
-4. **Stress it.** Rerun with the two assumptions you trust least made worse (for example, churn doubled and growth halved). Report whether the plan still reaches break-even with cash above zero.
-5. **Explain.** Present yearly figures, unit economics, break-even month and lowest cash point, then the assumptions ranked by how much the result depends on them.
+4. **Add AI operating costs** when agents do part of the work. The optional `ai_operations` block separates variable AI execution cost (inference, tools, human review, manual work per task) from fixed platform and evaluation costs and one-off automation builds. The summary then reports **cost per successful outcome (CPSO)**, gross margin before and after AI execution costs, successful tasks per human hour, and warns when AI costs compress margin. Keep inference cost out of `gross_margin` when you use this block, or it is counted twice.
+5. **Stress it.** The summary always includes a sensitivity table (each main driver moved 20% both ways). Add a `scenarios` block for named cases: base, downside and upside, or human-intensive, hybrid and agent-intensive operating modes. Report whether the plan still reaches break-even with cash above zero in each.
+6. **Explain.** Present yearly figures, unit economics, break-even month and lowest cash point, then the assumptions ranked by how much the result depends on them.
 
 How the model is structured, what each line means, and how to adapt it for services, marketplaces or one-off sales: [references/model-guide.md](references/model-guide.md).
 

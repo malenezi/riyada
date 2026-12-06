@@ -4,6 +4,11 @@ How work gets done. If a step lives only in someone's head, an agent cannot foll
 
 - **Owner:** {{name}}
 - **Last reviewed:** {{YYYY-MM-DD}}
+- **Version:** {{1.0}}
+- **Review every:** {{90}} days
+- **Confidentiality:** {{public | internal | confidential | restricted}}
+- **Applies to:** {{agents and people who read this file, or "all agents"}}
+- **Source of truth:** {{where the authoritative record of these facts lives, if not this file}}
 
 ## Core workflows
 
@@ -32,3 +37,9 @@ How work gets done. If a step lives only in someone's head, an agent cannot foll
 ## Dependencies
 
 {{What must be true before each workflow can run: accounts provisioned, contract signed, payment received.}}
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| {{YYYY-MM-DD}} | {{1.0}} | {{what changed and why}} | {{name}} |

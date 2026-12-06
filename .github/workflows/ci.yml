@@ -35,3 +35,13 @@ jobs:
         run: |
           python shared/scripts/context_lint.py examples/mawja/context/en --today 2026-11-16
           python shared/scripts/context_lint.py examples/mawja/context/ar --today 2026-11-16
+      - name: Example decision records pass the decision linter
+        run: |
+          python shared/scripts/decision_lint.py examples/mawja/decisions/en --today 2026-11-16
+          python shared/scripts/decision_lint.py examples/mawja/decisions/ar --today 2026-11-16
+      - name: Router answers a sample objective in each language
+        run: |
+          python tools/route.py "Is our support agent ready to release?"
+          python tools/route.py "أريد جمع تمويل لجولة البذرة"
+      - name: Distribution bundles build and verify
+        run: python tools/build_dist.py --check

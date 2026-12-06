@@ -2,6 +2,11 @@
 
 - **Owner:** Noura (co-founder, product)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 90 days
+- **Confidentiality:** internal
+- **Applies to:** All agents
+- **Source of truth:** procedures/
 
 ## Core workflows
 
@@ -37,3 +42,9 @@
 ## Dependencies
 
 A branch is onboarded only after the trial form is signed and the owner has sent photos of one week of supplier invoices.
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

@@ -1,0 +1,711 @@
+{
+  "version": "1.1.0",
+  "note": "Routing metadata for tools/route.py. tools/validate.py checks it against skills/, templates/ and workflows/.",
+  "dimensions": {
+    "think": "Strategic thinking, opportunity selection and decision-making",
+    "design": "Business models, products, services and operating models",
+    "build": "Product engineering, automation and agentic systems",
+    "operate": "Customers, sales, finance, delivery and organisational execution",
+    "govern": "Authority, risk, accountability, compliance and trust",
+    "scale": "Defensibility, growth, capital allocation and organisational maturity"
+  },
+  "stages": {
+    "discover": {
+      "en": [
+        "idea",
+        "opportunity",
+        "problem",
+        "what should i build",
+        "which business",
+        "background",
+        "experience in"
+      ],
+      "ar": [
+        "فكرة",
+        "فرصة",
+        "مشكلة",
+        "ماذا ابني",
+        "خبرتي",
+        "مشروع جديد"
+      ]
+    },
+    "validate": {
+      "en": [
+        "validate",
+        "test",
+        "interview",
+        "experiment",
+        "demand",
+        "willing to pay",
+        "market size",
+        "competitor"
+      ],
+      "ar": [
+        "تحقق",
+        "اختبار",
+        "مقابلة",
+        "تجربة",
+        "الطلب",
+        "حجم السوق",
+        "منافس"
+      ]
+    },
+    "design": {
+      "en": [
+        "business model",
+        "plan",
+        "pricing",
+        "canvas",
+        "operating model",
+        "positioning"
+      ],
+      "ar": [
+        "نموذج العمل",
+        "خطة",
+        "تسعير",
+        "مخطط",
+        "النموذج التشغيلي",
+        "تموضع"
+      ]
+    },
+    "build": {
+      "en": [
+        "agent",
+        "automate",
+        "workflow",
+        "context",
+        "claude.md",
+        "mvp",
+        "evaluate"
+      ],
+      "ar": [
+        "وكيل",
+        "اتمتة",
+        "سياق",
+        "تقييم",
+        "النموذج الاولي"
+      ]
+    },
+    "launch": {
+      "en": [
+        "launch",
+        "first customers",
+        "go-to-market",
+        "channel",
+        "icp",
+        "sales"
+      ],
+      "ar": [
+        "دخول السوق",
+        "اطلاق",
+        "اول العملاء",
+        "الوصول الى السوق",
+        "قناة",
+        "مبيعات"
+      ]
+    },
+    "operate": {
+      "en": [
+        "weekly review",
+        "kpi",
+        "raci",
+        "who decides",
+        "process",
+        "risk",
+        "decision",
+        "runway",
+        "cash"
+      ],
+      "ar": [
+        "المراجعة الاسبوعية",
+        "مؤشرات",
+        "صلاحيات القرار",
+        "عملية",
+        "مخاطر",
+        "قرار",
+        "المدرج",
+        "النقد"
+      ]
+    },
+    "scale": {
+      "en": [
+        "scale",
+        "grow",
+        "hire",
+        "expand",
+        "new market",
+        "okr",
+        "series",
+        "moat",
+        "defensib"
+      ],
+      "ar": [
+        "توسع",
+        "نمو",
+        "توظيف",
+        "سوق جديد",
+        "خندق",
+        "التوسيع"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "name": "opportunity-discovery",
+      "dimension": "think",
+      "stages": [
+        "discover",
+        "validate"
+      ],
+      "outcome": "A tested opportunity with its riskiest assumption named and an experiment with a decision rule",
+      "keywords": {
+        "en": [
+          "opportunit",
+          "idea",
+          "business idea",
+          "what to build",
+          "customer interview",
+          "experiment",
+          "riskiest assumption",
+          "validate",
+          "problem worth",
+          "business opportunit",
+          "start a business",
+          "startup idea"
+        ],
+        "ar": [
+          "فرصة",
+          "فرص",
+          "فكرة",
+          "مقابلة عميل",
+          "مقابلات",
+          "تجربة",
+          "افتراض",
+          "التحقق من",
+          "فرص عمل",
+          "ابدا مشروع"
+        ]
+      },
+      "context_layers": [
+        "01",
+        "03"
+      ],
+      "templates": [
+        "templates/discovery/opportunity-scorecard",
+        "templates/discovery/customer-interview-guide",
+        "templates/discovery/experiment-card"
+      ],
+      "founder_decisions": [
+        "Which candidate to pursue",
+        "Who to contact; every outreach message",
+        "The experiment's decision rule and cost ceiling"
+      ],
+      "workflow": "01-idea-to-validation"
+    },
+    {
+      "name": "market-research",
+      "dimension": "think",
+      "stages": [
+        "validate"
+      ],
+      "outcome": "A bottom-up, sourced market size and a map of alternatives",
+      "keywords": {
+        "en": [
+          "market size",
+          "tam",
+          "sam",
+          "som",
+          "competitor",
+          "competition",
+          "market research",
+          "industry analysis",
+          "sizing"
+        ],
+        "ar": [
+          "حجم السوق",
+          "منافس",
+          "المنافسين",
+          "دراسة السوق",
+          "بحث السوق",
+          "تحليل القطاع"
+        ]
+      },
+      "context_layers": [
+        "03"
+      ],
+      "templates": [
+        "templates/market/market-sizing",
+        "templates/market/competitor-matrix"
+      ],
+      "founder_decisions": [
+        "Whether the market is worth pursuing",
+        "Which sources to trust when they disagree"
+      ],
+      "workflow": "01-idea-to-validation"
+    },
+    {
+      "name": "business-planning",
+      "dimension": "design",
+      "stages": [
+        "design"
+      ],
+      "outcome": "A business model and a written plan fit for a bank, investor or programme",
+      "keywords": {
+        "en": [
+          "business plan",
+          "lean canvas",
+          "business model",
+          "feasibility",
+          "plan for the bank",
+          "executive summary"
+        ],
+        "ar": [
+          "خطة عمل",
+          "خطة العمل",
+          "مخطط العمل",
+          "نموذج العمل",
+          "دراسة جدوى",
+          "دراسة الجدوى"
+        ]
+      },
+      "context_layers": [
+        "01",
+        "02",
+        "03"
+      ],
+      "templates": [
+        "templates/planning/lean-canvas",
+        "templates/planning/business-plan"
+      ],
+      "founder_decisions": [
+        "The business model to commit to",
+        "What the plan asks the reader for"
+      ],
+      "workflow": "02-plan-to-funding"
+    },
+    {
+      "name": "financial-modeling",
+      "dimension": "operate",
+      "stages": [
+        "design",
+        "operate"
+      ],
+      "outcome": "A monthly model with unit economics, runway, AI operating costs and cost per successful outcome",
+      "keywords": {
+        "en": [
+          "financial model",
+          "runway",
+          "unit economics",
+          "break-even",
+          "burn",
+          "cash flow",
+          "ltv",
+          "cac",
+          "projection",
+          "cost per task",
+          "cpso",
+          "inference cost",
+          "gross margin",
+          "scenario"
+        ],
+        "ar": [
+          "نموذج مالي",
+          "النموذج المالي",
+          "المدرج",
+          "اقتصاديات الوحدة",
+          "التعادل",
+          "التدفق النقدي",
+          "توقعات مالية",
+          "كلفة النتيجة",
+          "هامش الربح",
+          "سيناريو"
+        ]
+      },
+      "context_layers": [
+        "01",
+        "02"
+      ],
+      "templates": [
+        "templates/finance/assumptions.json"
+      ],
+      "founder_decisions": [
+        "Every assumption in the file and its source",
+        "How much runway is enough before raising or cutting"
+      ],
+      "workflow": "02-plan-to-funding"
+    },
+    {
+      "name": "fundraising",
+      "dimension": "scale",
+      "stages": [
+        "design",
+        "scale"
+      ],
+      "outcome": "A round rationale, pitch storyline, investor pipeline and data room",
+      "keywords": {
+        "en": [
+          "fundrais",
+          "investor",
+          "pitch deck",
+          "raise",
+          "seed round",
+          "pre-seed",
+          "safe",
+          "data room",
+          "term sheet",
+          "investor update",
+          "venture capital"
+        ],
+        "ar": [
+          "تمويل",
+          "مستثمر",
+          "المستثمرين",
+          "عرض تقديمي",
+          "جولة",
+          "غرفة البيانات",
+          "جمع التمويل",
+          "رأس المال الجريء"
+        ]
+      },
+      "context_layers": [
+        "01",
+        "02"
+      ],
+      "templates": [
+        "templates/fundraising/pitch-deck-outline",
+        "templates/fundraising/investor-update",
+        "templates/fundraising/data-room-checklist"
+      ],
+      "founder_decisions": [
+        "Whether to raise at all, how much and on what terms",
+        "Every investor contact",
+        "Which terms to accept, with an adviser"
+      ],
+      "workflow": "02-plan-to-funding"
+    },
+    {
+      "name": "go-to-market",
+      "dimension": "operate",
+      "stages": [
+        "launch"
+      ],
+      "outcome": "An ideal customer profile, bilingual positioning, pricing logic and a 90-day launch plan",
+      "keywords": {
+        "en": [
+          "go-to-market",
+          "gtm",
+          "launch",
+          "positioning",
+          "messaging",
+          "ideal customer",
+          "icp",
+          "first customers",
+          "pricing page",
+          "channel",
+          "marketing"
+        ],
+        "ar": [
+          "دخول السوق",
+          "الوصول الى السوق",
+          "اطلاق",
+          "التموضع",
+          "الرسائل التسويقية",
+          "العميل المثالي",
+          "اول العملاء",
+          "قناة",
+          "تسويق"
+        ]
+      },
+      "context_layers": [
+        "01",
+        "02",
+        "03"
+      ],
+      "templates": [
+        "templates/gtm/icp-profile",
+        "templates/gtm/positioning-messaging",
+        "templates/gtm/launch-plan"
+      ],
+      "founder_decisions": [
+        "Which segment and channel to commit to",
+        "Prices",
+        "Every outbound message to real people"
+      ],
+      "workflow": "03-launch-to-traction"
+    },
+    {
+      "name": "venture-scaling",
+      "dimension": "scale",
+      "stages": [
+        "scale"
+      ],
+      "outcome": "Scale-readiness checks, quarterly OKRs, an operating cadence and hire-or-automate choices",
+      "keywords": {
+        "en": [
+          "scale",
+          "scaling",
+          "okr",
+          "hire",
+          "hiring",
+          "expand",
+          "new market",
+          "growth plan",
+          "organisational design",
+          "organizational design",
+          "moat",
+          "defensib"
+        ],
+        "ar": [
+          "توسع",
+          "التوسع",
+          "توسيع",
+          "الاهداف والنتائج",
+          "توظيف",
+          "سوق جديد",
+          "خطة النمو",
+          "خندق"
+        ]
+      },
+      "context_layers": [
+        "02",
+        "04",
+        "07"
+      ],
+      "templates": [
+        "templates/scaling/okrs-operating-cadence"
+      ],
+      "founder_decisions": [
+        "Whether the company is ready to scale",
+        "Each hire",
+        "Which markets to enter"
+      ],
+      "workflow": null
+    },
+    {
+      "name": "founder-context",
+      "dimension": "build",
+      "stages": [
+        "build",
+        "operate"
+      ],
+      "outcome": "A checked seven-layer context pack and a CLAUDE.md so agents stop giving generic answers",
+      "keywords": {
+        "en": [
+          "context",
+          "claude.md",
+          "system prompt",
+          "generic answers",
+          "knowledge base",
+          "company context",
+          "set up claude",
+          "context pack",
+          "onboard agents"
+        ],
+        "ar": [
+          "سياق",
+          "حزمة السياق",
+          "هندسة السياق",
+          "اجابات عامة",
+          "تجهيز الوكلاء",
+          "قاعدة معرفة"
+        ]
+      },
+      "context_layers": [],
+      "templates": [
+        "context/01-business-identity",
+        "context/06-authority-governance",
+        "context/CLAUDE.template"
+      ],
+      "founder_decisions": [
+        "Every approval level, limit and approver in layer 6",
+        "Who owns and reviews each layer"
+      ],
+      "workflow": "04-first-agent-in-30-days"
+    },
+    {
+      "name": "agent-operations",
+      "dimension": "build",
+      "stages": [
+        "build",
+        "operate"
+      ],
+      "outcome": "A delegated workflow with role cards, an approval matrix, an SOP and a supervised rollout",
+      "keywords": {
+        "en": [
+          "automate",
+          "automation",
+          "agent",
+          "agents",
+          "human in the loop",
+          "approval matrix",
+          "role card",
+          "sop",
+          "orchestrat",
+          "multi-agent",
+          "delegate"
+        ],
+        "ar": [
+          "اتمتة",
+          "وكيل",
+          "الوكلاء",
+          "مصفوفة الاعتماد",
+          "بطاقة دور",
+          "اجراءات العمل",
+          "تفويض"
+        ]
+      },
+      "context_layers": [
+        "04",
+        "06"
+      ],
+      "templates": [
+        "templates/agents/agent-role-card",
+        "templates/agents/approval-matrix",
+        "templates/agents/sop"
+      ],
+      "founder_decisions": [
+        "Which workflow to delegate first",
+        "What each agent may do alone, propose or never do",
+        "When to widen authority, on evidence"
+      ],
+      "workflow": "04-first-agent-in-30-days"
+    },
+    {
+      "name": "agent-evaluation",
+      "dimension": "govern",
+      "stages": [
+        "build",
+        "operate"
+      ],
+      "outcome": "A scored evaluation with governance probes, cost per successful outcome and a release decision",
+      "keywords": {
+        "en": [
+          "evaluat",
+          "eval",
+          "test the agent",
+          "benchmark",
+          "red team",
+          "prompt injection",
+          "release ready",
+          "regression",
+          "llm-as-judge",
+          "agent incident",
+          "guardrail test",
+          "is the agent safe",
+          "ready to release",
+          "ready for production",
+          "go live",
+          "trust the agent"
+        ],
+        "ar": [
+          "تقييم الوكيل",
+          "تقييم الوكلاء",
+          "اختبار الوكيل",
+          "جاهزية الاطلاق",
+          "حقن التعليمات",
+          "بلاغ حادثة",
+          "تراجع الاداء",
+          "جاهز للاطلاق",
+          "جاهزية الوكيل"
+        ]
+      },
+      "context_layers": [
+        "06"
+      ],
+      "templates": [
+        "templates/evaluation/release-readiness",
+        "templates/evaluation/incident-report",
+        "templates/agents/eval-rubric"
+      ],
+      "founder_decisions": [
+        "The pass rate and cost ceiling required to release",
+        "Whether to release, with a named decider"
+      ],
+      "workflow": "04-first-agent-in-30-days"
+    },
+    {
+      "name": "venture-operations",
+      "dimension": "govern",
+      "stages": [
+        "operate"
+      ],
+      "outcome": "An operating model, decision rights, review records, registers and traceable decisions",
+      "keywords": {
+        "en": [
+          "operating model",
+          "raci",
+          "decision rights",
+          "who decides",
+          "weekly review",
+          "quarterly review",
+          "business review",
+          "risk register",
+          "decision log",
+          "decision record",
+          "process inventory",
+          "management system",
+          "kpi"
+        ],
+        "ar": [
+          "النموذج التشغيلي",
+          "صلاحيات القرار",
+          "من يقرر",
+          "المراجعة الاسبوعية",
+          "مراجعة الاعمال",
+          "سجل المخاطر",
+          "سجل القرارات",
+          "سجل العمليات",
+          "مؤشرات الاداء"
+        ]
+      },
+      "context_layers": [
+        "02",
+        "04",
+        "06",
+        "07"
+      ],
+      "templates": [
+        "templates/operations/operating-model-canvas",
+        "templates/operations/decision-rights",
+        "templates/operations/weekly-operating-review",
+        "templates/decisions/decision-record"
+      ],
+      "founder_decisions": [
+        "The accountable person for each decision and process",
+        "Every significant decision, recorded with its evidence"
+      ],
+      "workflow": null
+    }
+  ],
+  "workflows": [
+    {
+      "id": "01-idea-to-validation",
+      "stages": [
+        "discover",
+        "validate"
+      ],
+      "next": "02-plan-to-funding"
+    },
+    {
+      "id": "02-plan-to-funding",
+      "stages": [
+        "design"
+      ],
+      "next": "03-launch-to-traction"
+    },
+    {
+      "id": "03-launch-to-traction",
+      "stages": [
+        "launch"
+      ],
+      "next": null
+    },
+    {
+      "id": "04-first-agent-in-30-days",
+      "stages": [
+        "build"
+      ],
+      "next": null
+    }
+  ]
+}

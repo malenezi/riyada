@@ -2,6 +2,11 @@
 
 - **Owner:** Noura (co-founder, product)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 30 days
+- **Confidentiality:** confidential
+- **Applies to:** All agents
+- **Source of truth:** This file
 
 ## Source-of-truth map
 
@@ -36,3 +41,9 @@
 ## Known gaps
 
 No written procedure yet for a customer with a central kitchen. Ask a founder; do not improvise.
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

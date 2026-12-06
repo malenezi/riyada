@@ -4,6 +4,11 @@ Who we sell to and what surrounds them. Every market fact carries a source and a
 
 - **Owner:** {{name}}
 - **Last reviewed:** {{YYYY-MM-DD}}
+- **Version:** {{1.0}}
+- **Review every:** {{90}} days
+- **Confidentiality:** {{public | internal | confidential | restricted}}
+- **Applies to:** {{agents and people who read this file, or "all agents"}}
+- **Source of truth:** {{where the authoritative record of these facts lives, if not this file}}
 
 ## Ideal customer
 
@@ -44,3 +49,9 @@ Who we sell to and what surrounds them. Every market fact carries a source and a
 ## Words customers use
 
 {{List the terms customers use for the problem and the product, in each language. Agents should mirror these, not internal jargon.}}
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| {{YYYY-MM-DD}} | {{1.0}} | {{what changed and why}} | {{name}} |

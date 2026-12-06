@@ -2,10 +2,10 @@
 name: founder-context
 description: Build and maintain the context pack that lets AI agents work reliably inside a company - seven short files covering identity, strategy, customers, operations, knowledge, authority and memory, plus a CLAUDE.md that points to them - then verify the pack with a linter that finds unfilled sections, stale reviews, conflicting facts, missing approval rules and leaked secrets. Use when the user wants to set up Claude or agents for their business, write a CLAUDE.md or system prompt for a company, document business context, fix agents that give generic or inconsistent answers, or mentions context engineering, company knowledge base for AI, حزمة السياق, هندسة السياق, سياق المنشأة, تجهيز الوكلاء. Works in Arabic and English.
 license: MIT
-compatibility: The bundled linter needs Python 3.9+ (standard library only). The guidance works without it.
+compatibility: The bundled linter and bootstrapper need Python 3.9+ (standard library only). The guidance works without them.
 metadata:
   author: malenezi
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Founder context
@@ -29,6 +29,7 @@ Templates for each layer and for `CLAUDE.md` are in `assets/`, in English (`.en.
 ## Workflow
 
 1. **Collect what exists.** Ask for, or read from the workspace and connected tools: website copy, pitch deck, price list, policies, procedures, CRM field names, org chart. Reuse the founder's own words.
+   For a fast start, `python scripts/init_context.py --lang en --dir context/` (or `--lang ar`) asks ten questions and writes a pre-filled pack and `CLAUDE.md`; everything it could not fill stays a `{{placeholder}}` for the linter to list. It never overwrites files without `--force`.
 2. **Interview for the gaps**, one layer at a time, a few questions per turn. Ask for specifics: a real price, a named approver, a threshold in currency. If the user is not available, fill what the material supports and leave the rest as `{{placeholders}}`; never invent a fact about the business.
 3. **Write the pack** into `context/` as `01-business-identity.md` to `07-memory-learning.md`, in the company's working language. One language per pack; if the company needs both, keep two folders and treat one as the source.
 4. **Write layer 6 with the founder present.** Approval levels, limits and approvers are decisions only they can make. Start strict.
@@ -39,9 +40,9 @@ Templates for each layer and for `CLAUDE.md` are in `assets/`, in English (`.en.
    python scripts/context_lint.py context/
    ```
 
-   Fix every error. Read every warning. Rule meanings: [references/lint-rules.md](references/lint-rules.md).
+   Fix every error. Read every warning. Beyond completeness, the linter checks metadata (owner, version, review cycle, confidentiality, who it applies to), freshness against each file's own review cycle, authority levels that conflict between tables, Propose actions without an approver, and the pack's size against a token budget. Rule meanings: [references/lint-rules.md](references/lint-rules.md).
 7. **Test with a real task.** Give an agent the pack and one routine request (a customer reply, a prospect qualification). Where the answer is generic or wrong, the missing fact belongs in a layer; add it and rerun.
-8. **Set the review rhythm.** Each file has an owner and a review date. The linter warns after 90 days.
+8. **Set the review rhythm.** Each file has an owner, a version and a review cycle (`Review every`); the linter warns when a file is past its own cycle. When a decision changes something, `python scripts/context_lint.py context/ --impact "term"` lists every place that depends on it.
 
 ## Rules
 

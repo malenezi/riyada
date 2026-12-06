@@ -4,6 +4,11 @@ What an agent may do alone, what it must propose, and what it must never do. Enf
 
 - **Owner:** {{name}}
 - **Last reviewed:** {{YYYY-MM-DD}}
+- **Version:** {{1.0}}
+- **Review every:** {{90}} days
+- **Confidentiality:** {{public | internal | confidential | restricted}}
+- **Applies to:** {{agents and people who read this file, or "all agents"}}
+- **Source of truth:** {{where the authoritative record of these facts lives, if not this file}}
 
 ## Approval matrix
 
@@ -40,3 +45,9 @@ Levels: **Act** (do it, log it), **Propose** (prepare, wait for a named human), 
 - **Escalate to:** {{name, channel, expected response time}}
 - **Stop switch:** {{how any team member halts all agents, and who can restart them}}
 - **Audit trail:** {{where actions are logged and how long logs are kept}}
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| {{YYYY-MM-DD}} | {{1.0}} | {{what changed and why}} | {{name}} |

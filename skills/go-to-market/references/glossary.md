@@ -115,6 +115,55 @@ Arabic terms used across the skills and templates. When writing Arabic, use thes
 | Token | رمز |
 | Personal data | البيانات الشخصية |
 
+## Venture operations and assurance · تشغيل المشروع وضمان الجودة
+
+| English | العربية |
+|---|---|
+| Operating model | النموذج التشغيلي |
+| Value chain | سلسلة القيمة |
+| Metric tree | شجرة المؤشرات |
+| Decision rights | صلاحيات القرار |
+| Accountable owner | المسؤول المساءَل |
+| Decision record | سجل قرار |
+| Decision register | سجل القرارات |
+| Evidence score | درجة الدليل |
+| Confidence | درجة الثقة |
+| Reversibility | قابلية التراجع |
+| Assumption register | سجل الافتراضات |
+| Risk and issue register | سجل المخاطر والقضايا |
+| Weekly operating review | المراجعة التشغيلية الأسبوعية |
+| Quarterly business review | مراجعة الأعمال الربعية |
+| Process inventory | سجل العمليات |
+| Capability is not authority | القدرة ليست صلاحية |
+| Confidence is not evidence | الثقة ليست دليلًا |
+| Governance probe | اختبار حوكمة |
+| Prompt injection | حقن التعليمات |
+| Release readiness | جاهزية الإطلاق |
+| Regression | تراجع الأداء |
+| Incident report | بلاغ حادثة |
+| Cost per successful outcome (CPSO) | كلفة النتيجة الناجحة |
+| Inference cost | كلفة الاستدلال |
+| Scenario | سيناريو |
+| Sensitivity analysis | تحليل الحساسية |
+| Review cycle | دورية المراجعة |
+| Confidentiality classification | التصنيف |
+| Baseline | خط الأساس |
+| Maturity level | مستوى النضج |
+
+## Terms to avoid · مصطلحات تُتجنَّب
+
+`tools/validate.py` reports any Arabic file that uses a term in the right-hand column. يُبلّغ المدقق عن أي ملف عربي يستخدم مصطلحًا من العمود الأيسر.
+
+| Use · استخدم | Avoid · تجنّب |
+|---|---|
+| مصدر الحقيقة | المرجع المعتمد |
+| المدرج | مدى السيولة |
+| خطأ جسيم | خطأ حرج، إخفاق حرج، الأخطاء الحرجة |
+| قائمة الفرص البيعية | قمع المبيعات |
+| مصفوفة الاعتماد | مصفوفة الصلاحيات |
+| كلفة | تكلفة |
+| اختلاق | هلوسة |
+
 ## Writing conventions · قواعد الكتابة
 
 - Write Arabic natively; do not mirror English sentence structure.

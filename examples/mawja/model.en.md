@@ -25,6 +25,23 @@
 | Month of lowest cash | 8 |
 | First month cash is negative | none |
 
+## Sensitivity
+
+Each driver moved 20% in the unfavourable and favourable direction, the rest held at plan.
+
+| Driver | Change | Lowest cash | Cash at the end | First negative cash month |
+|---|---:|---:|---:|---:|
+| New-customer growth | -20% | 47,643 | 1,485,301 | none |
+| New-customer growth | +20% | 40,609 | 2,045,884 | none |
+| Monthly churn | +20% | 43,035 | 1,595,807 | none |
+| Monthly churn | -20% | 45,477 | 1,907,526 | none |
+| Revenue per customer | -20% | 21,621 | 942,474 | none |
+| Revenue per customer | +20% | 66,873 | 2,550,580 | none |
+| Gross margin | -20% | 21,621 | 942,474 | none |
+| Gross margin | +20% | 66,873 | 2,550,580 | none |
+| Acquisition cost | +20% | 14,699 | 1,317,657 | none |
+| Acquisition cost | -20% | 73,795 | 2,175,398 | none |
+
 ## Checks
 
 - For cross-checking: the model implies 928 customers and 417,676 SAR monthly revenue in month 36. Compare with your obtainable market.

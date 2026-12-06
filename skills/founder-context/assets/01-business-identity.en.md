@@ -4,6 +4,11 @@ Who the company is. Every agent reads this first. Keep it under one page.
 
 - **Owner:** {{name of the person who keeps this file current}}
 - **Last reviewed:** {{YYYY-MM-DD}}
+- **Version:** {{1.0}}
+- **Review every:** {{90}} days
+- **Confidentiality:** {{public | internal | confidential | restricted}}
+- **Applies to:** {{agents and people who read this file, or "all agents"}}
+- **Source of truth:** {{where the authoritative record of these facts lives, if not this file}}
 
 ## Company
 
@@ -38,3 +43,9 @@ Who the company is. Every agent reads this first. Keep it under one page.
 - **We say:** {{two example sentences in each language you operate in}}
 - **We never say:** {{phrases, claims or styles to avoid}}
 - **Languages:** {{primary and secondary language, and which one leads in customer communication}}
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| {{YYYY-MM-DD}} | {{1.0}} | {{what changed and why}} | {{name}} |

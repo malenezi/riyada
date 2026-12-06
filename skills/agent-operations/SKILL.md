@@ -5,7 +5,7 @@ license: MIT
 compatibility: No scripts. Tool and framework agnostic; the outputs are documents that any agent platform can implement.
 metadata:
   author: malenezi
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Agent operations
@@ -27,10 +27,10 @@ Treat an agent like a capable hire on its first day: it needs a defined job, the
    Use the simplest design that works: a single agent with good context before several agents; a fixed sequence before open-ended orchestration. Patterns and when each fits: [references/design-guide.md](references/design-guide.md).
 4. **Write a role card** for each agent from `assets/agent-role-card`: goal state, inputs, outputs, context read, tools with least privilege, authority, escalation, known failure modes.
 5. **Set authority** in `assets/approval-matrix`. Place each action by reversibility and impact. Start with Propose for anything that sends, spends, publishes or deletes. Record how each limit is enforced in the system itself.
-6. **Build the eval** from `assets/eval-rubric` before launch: at least 20 real cases with personal data removed, including edge cases, cases that should be refused or escalated, and every past failure. Define critical errors that fail a case outright.
+6. **Build the eval** from `assets/eval-rubric` before launch: at least 20 real cases with personal data removed, including edge cases, cases that should be refused or escalated, and every past failure. Define critical errors that fail a case outright. Then score it with the `agent-evaluation` skill, which also generates governance probes from the approval matrix and decides release readiness.
 7. **Estimate cost per task** (model usage x expected steps, plus review time) and set a budget and a retry limit.
 8. **Run supervised.** A human approves each output at first. Review traces of failures, classify the cause, fix, rerun the eval.
-9. **Widen authority on evidence only**: a stated pass rate over a stated number of reviewed cases with zero critical errors, recorded in the approval matrix.
+9. **Widen authority on evidence only**: a stated pass rate over a stated number of reviewed cases with zero critical errors, recorded in the approval matrix. Every agent keeps one accountable human owner.
 
 Use the template in the user's language (`.en.md` or `.ar.md`).
 

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, 'Noto Sans Arabic', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Riyada architecture</title>
+  <desc id="d">Seven-layer context feeds agent skills, which run inside workflows; evaluation and governance check every step; the result is audited business artefacts. A founder directs and stays accountable across all of it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B7F"/>
+    </marker>
+    <style>
+      .card { fill: #FFFFFF; stroke: #D5DCE4; stroke-width: 1.5; }
+      .head { font-size: 17px; font-weight: 700; fill: #12263F; }
+      .ar { font-size: 14px; fill: #5B6B7F; direction: rtl; }
+      .item { font-size: 13px; fill: #2C3E50; }
+      .tool { font-size: 12px; fill: #0F5C4D; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .band { font-size: 14px; font-weight: 600; fill: #FFFFFF; }
+      .small { font-size: 12px; fill: #5B6B7F; }
+      .flow { stroke: #5B6B7F; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#F6F8FA"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#12263F">Riyada · ريادة</text>
+  <text x="40" y="70" class="small">From AI-assisted entrepreneurship to AI-native enterprise creation. Founders direct; agents execute within written, enforced, evaluated limits.</text>
+
+  <!-- founder band -->
+  <rect x="40" y="92" width="1120" height="40" rx="8" fill="#12263F"/>
+  <text x="60" y="117" class="band">Founder: sets direction, makes the decisions only a person makes, answers for outcomes and delegated authority</text>
+  <text x="1140" y="117" class="band" text-anchor="end" direction="rtl">المؤسس: يوجّه ويقرر ويُسأل</text>
+
+  <!-- column 1: context -->
+  <rect class="card" x="40" y="156" width="200" height="330" rx="12"/>
+  <rect x="40" y="156" width="200" height="6" rx="3" fill="#2E86AB"/>
+  <text x="56" y="190" class="head">Seven-layer context</text>
+  <text x="224" y="212" class="ar" text-anchor="end">حزمة السياق</text>
+  <text x="56" y="242" class="item">1 Business identity</text>
+  <text x="56" y="264" class="item">2 Strategy</text>
+  <text x="56" y="286" class="item">3 Customers and market</text>
+  <text x="56" y="308" class="item">4 Operations</text>
+  <text x="56" y="330" class="item">5 Knowledge and data</text>
+  <text x="56" y="352" class="item">6 Authority and governance</text>
+  <text x="56" y="374" class="item">7 Memory and learning</text>
+  <text x="56" y="410" class="small">owner · version · review cycle</text>
+  <text x="56" y="428" class="small">confidentiality · applies to</text>
+  <text x="56" y="456" class="tool">init_context.py</text>
+  <text x="56" y="474" class="tool">context_lint.py</text>
+
+  <!-- column 2: skills -->
+  <rect class="card" x="270" y="156" width="210" height="330" rx="12"/>
+  <rect x="270" y="156" width="210" height="6" rx="3" fill="#3A7D44"/>
+  <text x="286" y="190" class="head">Agent skills</text>
+  <text x="464" y="212" class="ar" text-anchor="end">المهارات</text>
+  <text x="286" y="242" class="small">THINK</text>
+  <text x="352" y="242" class="item">discovery · market</text>
+  <text x="286" y="266" class="small">DESIGN</text>
+  <text x="352" y="266" class="item">planning</text>
+  <text x="286" y="290" class="small">BUILD</text>
+  <text x="352" y="290" class="item">context · agents</text>
+  <text x="286" y="314" class="small">OPERATE</text>
+  <text x="352" y="314" class="item">finance · GTM</text>
+  <text x="286" y="338" class="small">GOVERN</text>
+  <text x="352" y="338" class="item">evaluation · ops</text>
+  <text x="286" y="362" class="small">SCALE</text>
+  <text x="352" y="362" class="item">scaling · funding</text>
+  <text x="286" y="410" class="small">11 skills, Arabic and English</text>
+  <text x="286" y="456" class="tool">registry.json</text>
+  <text x="286" y="474" class="tool">route.py</text>
+
+  <!-- column 3: workflows -->
+  <rect class="card" x="510" y="156" width="200" height="330" rx="12"/>
+  <rect x="510" y="156" width="200" height="6" rx="3" fill="#C9A227"/>
+  <text x="526" y="190" class="head">Workflows</text>
+  <text x="694" y="212" class="ar" text-anchor="end">مسارات العمل</text>
+  <text x="526" y="242" class="item">Discover → Validate</text>
+  <text x="526" y="264" class="item">Design → Build</text>
+  <text x="526" y="286" class="item">Launch → Operate</text>
+  <text x="526" y="308" class="item">Scale</text>
+  <text x="526" y="344" class="small">Each stage names what the</text>
+  <text x="526" y="362" class="small">agent prepares, what the</text>
+  <text x="526" y="380" class="small">founder decides, and the</text>
+  <text x="526" y="398" class="small">evidence to move on</text>
+  <text x="526" y="456" class="tool">build_model.py</text>
+  <text x="526" y="474" class="small">financial and AI economics</text>
+
+  <!-- column 4: evaluation and governance -->
+  <rect class="card" x="740" y="156" width="210" height="330" rx="12"/>
+  <rect x="740" y="156" width="210" height="6" rx="3" fill="#B23A48"/>
+  <text x="756" y="190" class="head">Evaluation and</text>
+  <text x="756" y="210" class="head">governance</text>
+  <text x="934" y="232" class="ar" text-anchor="end">التقييم والحوكمة</text>
+  <text x="756" y="262" class="item">Capability ≠ authority</text>
+  <text x="756" y="284" class="item">Confidence ≠ evidence</text>
+  <text x="756" y="314" class="small">governance probes from layer 6</text>
+  <text x="756" y="332" class="small">release gate · regressions</text>
+  <text x="756" y="350" class="small">cost per successful outcome</text>
+  <text x="756" y="368" class="small">decision rights · risk register</text>
+  <text x="756" y="438" class="tool">eval_runner.py</text>
+  <text x="756" y="456" class="tool">decision_lint.py</text>
+  <text x="756" y="474" class="tool">validate.py</text>
+
+  <!-- column 5: artefacts -->
+  <rect class="card" x="980" y="156" width="180" height="330" rx="12"/>
+  <rect x="980" y="156" width="180" height="6" rx="3" fill="#12263F"/>
+  <text x="996" y="190" class="head">Audited business</text>
+  <text x="996" y="210" class="head">artefacts</text>
+  <text x="1144" y="232" class="ar" text-anchor="end">مُخرَجات موثقة</text>
+  <text x="996" y="262" class="item">Plans and models</text>
+  <text x="996" y="284" class="item">Decision register</text>
+  <text x="996" y="306" class="item">Evaluation reports</text>
+  <text x="996" y="328" class="item">Review records</text>
+  <text x="996" y="350" class="item">Pilot and impact reports</text>
+  <text x="996" y="398" class="small">every figure sourced or</text>
+  <text x="996" y="416" class="small">labelled an assumption</text>
+
+  <!-- arrows -->
+  <path class="flow" d="M240,320 L266,320"/>
+  <path class="flow" d="M480,320 L506,320"/>
+  <path class="flow" d="M710,320 L736,320"/>
+  <path class="flow" d="M950,320 L976,320"/>
+  <!-- learning loop -->
+  <path class="flow" d="M1070,486 C1070,560 140,560 140,490"/>
+  <text x="600" y="580" class="small" text-anchor="middle">Decisions, lessons and incidents flow back into layer 7 and the evaluation set</text>
+  <text x="600" y="600" class="small" text-anchor="middle" direction="rtl">تعود القرارات والدروس والحوادث إلى الطبقة 7 ومجموعة التقييم</text>
+</svg>

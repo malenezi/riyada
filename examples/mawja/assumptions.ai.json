@@ -1,0 +1,90 @@
+{
+  "company": "Mawja with AI operating costs (fictional example)",
+  "currency": "SAR",
+  "start": "2027-01",
+  "months": 36,
+  "starting_cash": 500000,
+  "new_customers_month_1": 8,
+  "new_customer_growth": 0.07,
+  "monthly_churn": 0.025,
+  "revenue_per_customer": 450,
+  "gross_margin": 0.86,
+  "acquisition_cost_per_customer": 1800,
+  "other_opex_month_1": 18000,
+  "other_opex_growth": 0.01,
+  "team": [
+    {
+      "role": "Founder, product",
+      "monthly_cost": 12000,
+      "start_month": 1
+    },
+    {
+      "role": "Founder, sales",
+      "monthly_cost": 12000,
+      "start_month": 1
+    },
+    {
+      "role": "Engineer",
+      "monthly_cost": 16000,
+      "start_month": 4
+    },
+    {
+      "role": "Account executive",
+      "monthly_cost": 10000,
+      "start_month": 10
+    },
+    {
+      "role": "Customer success",
+      "monthly_cost": 8000,
+      "start_month": 13
+    }
+  ],
+  "funding": [
+    {
+      "month": 9,
+      "amount": 2000000,
+      "label": "Seed round"
+    }
+  ],
+  "ai_operations": {
+    "tasks_per_customer_month": 40,
+    "task_success_rate": 0.93,
+    "inference_cost_per_task": 0.6,
+    "inference_cost_change_monthly": -0.01,
+    "tool_cost_per_task": 0.05,
+    "review_share": 0.1,
+    "review_minutes_per_task": 3,
+    "human_cost_per_hour": 60,
+    "platform_cost_month": 1200,
+    "evaluation_cost_month": 1500,
+    "automation_build": [
+      {
+        "month": 2,
+        "amount": 20000,
+        "label": "Ordering agent build and evaluation set"
+      }
+    ]
+  },
+  "scenarios": {
+    "downside": {
+      "new_customer_growth": 0.05,
+      "monthly_churn": 0.035
+    },
+    "upside": {
+      "new_customer_growth": 0.09,
+      "monthly_churn": 0.02
+    },
+    "human-intensive": {
+      "ai_operations": {
+        "manual_share": 0.6,
+        "manual_minutes_per_task": 6,
+        "review_share": 0.3
+      }
+    },
+    "agent-intensive": {
+      "ai_operations": {
+        "review_share": 0.03
+      }
+    }
+  }
+}

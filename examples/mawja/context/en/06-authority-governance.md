@@ -2,6 +2,11 @@
 
 - **Owner:** Faisal (co-founder, sales)
 - **Last reviewed:** 2026-11-10
+- **Version:** 1.0
+- **Review every:** 30 days
+- **Confidentiality:** confidential
+- **Applies to:** All agents
+- **Source of truth:** This file; enforced in the admin console
 
 ## Approval matrix
 
@@ -40,3 +45,9 @@ Levels: **Act** (do it, log it), **Propose** (prepare, wait for a named human), 
 - **Escalate to:** Noura through the operations channel; reply expected within 1 working hour
 - **Stop switch:** either founder disables the agent service account in the admin console; only Noura restarts it
 - **Audit trail:** every agent action is written to the operations log and kept for 12 months
+
+## Change history
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-11-10 | 1.0 | First complete version | Noura |

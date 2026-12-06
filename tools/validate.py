@@ -150,7 +150,7 @@ def check_links():
 
 def check_json():
     for f in [ROOT / ".claude-plugin/plugin.json", ROOT / ".claude-plugin/marketplace.json",
-              *sorted(ROOT.rglob("assumptions.json"))]:
+              *sorted(ROOT.rglob("assumptions*.json"))]:
         if not f.exists():
             err(f, "missing")
             continue
@@ -160,8 +160,78 @@ def check_json():
             err(f, f"invalid JSON: {e}")
 
 
+def check_registry():
+    f = ROOT / "registry.json"
+    try:
+        reg = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        err(f, f"cannot read: {e}")
+        return
+    names = [s.get("name") for s in reg.get("skills", [])]
+    folders = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+    for missing in sorted(set(folders) - set(names)):
+        err(f, f"skill '{missing}' is not in the registry")
+    for extra in sorted(set(names) - set(folders)):
+        err(f, f"registry names '{extra}', which has no folder in skills/")
+    stages, dims = set(reg.get("stages", {})), set(reg.get("dimensions", {}))
+    workflows = {w["id"] for w in reg.get("workflows", [])}
+    for w in workflows:
+        if not (ROOT / "workflows" / f"{w}.en.md").exists():
+            err(f, f"workflow '{w}' has no file in workflows/")
+    for w in reg.get("workflows", []):
+        if w.get("next") and w["next"] not in workflows:
+            err(f, f"workflow '{w['id']}' points to unknown next '{w['next']}'")
+    for s in reg.get("skills", []):
+        n = s.get("name")
+        if s.get("dimension") not in dims:
+            err(f, f"{n}: unknown dimension '{s.get('dimension')}'")
+        for st in s.get("stages", []):
+            if st not in stages:
+                err(f, f"{n}: unknown stage '{st}'")
+        if s.get("workflow") and s["workflow"] not in workflows:
+            err(f, f"{n}: unknown workflow '{s['workflow']}'")
+        for layer in s.get("context_layers", []):
+            if not list((ROOT / "context").glob(f"{layer}-*.en.md")):
+                err(f, f"{n}: unknown context layer '{layer}'")
+        for t in s.get("templates", []):
+            paths = [ROOT / t] if t.endswith(".json") else [ROOT / (t + ".en.md"), ROOT / (t + ".ar.md")]
+            for path in paths:
+                if not path.exists():
+                    err(f, f"{n}: template {path.relative_to(ROOT)} does not exist")
+        if not s.get("keywords", {}).get("en") or not s.get("keywords", {}).get("ar"):
+            err(f, f"{n}: needs English and Arabic keywords")
+        if not s.get("founder_decisions"):
+            err(f, f"{n}: list the decisions only the founder makes")
+
+
+def check_terminology():
+    """Arabic files must not use terms the glossary lists under 'Terms to avoid'."""
+    text = (ROOT / "shared/glossary.md").read_text(encoding="utf-8")
+    part = text.split("## Terms to avoid", 1)
+    if len(part) < 2:
+        return
+    avoid = {}
+    for line in part[1].split("\n## ", 1)[0].splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 2 and ARABIC.search(cells[1]) and "Avoid" not in cells[1]:
+            for bad in re.split(r"[،,]", cells[1]):
+                if bad.strip():
+                    avoid[bad.strip()] = cells[0]
+    targets = [p for p in ROOT.rglob("*.md")
+               if not (set(p.parts) & {".git", "dist", "node_modules"}) and p.name != "glossary.md"
+               and (p.name.endswith(".ar.md") or "/ar/" in p.as_posix() or ARABIC.search(p.name))]
+    targets += [p for p in (ROOT / "skills").glob("*/SKILL.md")]
+    for p in sorted(set(targets)):
+        body = p.read_text(encoding="utf-8")
+        for bad, good in avoid.items():
+            if re.search(r"(?<![\u0600-\u06FF])" + re.escape(bad) + r"(?![\u0600-\u06FF])", body):
+                err(p, f"uses «{bad}»; the glossary term is «{good}»")
+
+
 def main() -> int:
     check_skills()
+    check_terminology()
+    check_registry()
     check_pairs()
     check_example_packs()
     check_links()
