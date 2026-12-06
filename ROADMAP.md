@@ -32,6 +32,16 @@ Agent evaluation with governance probes, venture operations and decision records
 - Keeping pace with the Agent Skills specification.
 - Keeping the templates in step with the courses of the [Saudi Agentic AI Entrepreneurship Academy](https://github.com/malenezi/saudi-agentic-ai-entrepreneurship-academy), which link here instead of copying.
 
+## Alignment with the Academy (6 December 2026)
+
+Agreed with the [Saudi Agentic AI Entrepreneurship Academy](https://github.com/malenezi/saudi-agentic-ai-entrepreneurship-academy) when 1.1 was released (its [decision record 11](https://github.com/malenezi/saudi-agentic-ai-entrepreneurship-academy/blob/main/ROADMAP.md)), so that neither repository rebuilds the other:
+
+- **Scoring:** `eval_runner.py` is the scorer and release gate for both. The Academy supplies cases, including its Saudi boundary scenarios, and builds no second scorer.
+- **Evidence:** the Academy's venture evidence record cites Riyada's decision and assumption registers and does not copy them. This impact framework measures what improved; the Academy's five-stage record says at which stage evidence sits and who saw it. There is one evidence ladder, the Academy's.
+- **Pilots:** the Academy's pilot zero (one online store, shadow mode) is also Riyada's first field test under the impact framework, not a separate pilot.
+- **Maturity assessment (1.2):** generic operating maturity only, linked from the Academy's readiness diagnostic at its "operate" stage; it does not repeat the diagnostic's six dimensions or its Saudi items.
+- **Industry packs (1.2):** e-commerce first, matching the Academy's first sector, built from pilot zero with no invented benchmark figures; Saudi specifics stay in the Academy's e-commerce playbook.
+
 ## Not planned
 
 - Country-specific legal, tax or licensing content. Riyada stays jurisdiction-neutral; Saudi specifics live in the Academy's knowledge framework.

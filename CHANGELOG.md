@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-Nothing yet.
+- `ROADMAP.md`: alignment with the Academy after 1.1 (one scorer, one evidence ladder, one pilot, and the boundaries of the 1.2 maturity assessment and e-commerce pack).
+- README (English and Arabic): the Academy's row now describes it as an open reference (readiness diagnostic, resource hub, Saudi knowledge, boundary scenarios, evidence record), with courses as an optional path.
+- `registry.json`: three Arabic keywords for `agent-evaluation` («اختبار وكيل»، «تقييم وكيل»، «قبل تشغيل»), so an objective with an indefinite noun no longer routes to `agent-operations`; one router test.
 
 ## 1.1.0 (2026-12-06)
 

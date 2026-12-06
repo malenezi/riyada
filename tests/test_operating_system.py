@@ -467,6 +467,9 @@ class Router(unittest.TestCase):
         self.assertTrue(all(t.endswith(".ar.md") for t in r["templates"]))
         code, r = self.route("ما حجم السوق ومن هم المنافسون؟")
         self.assertEqual(r["skill"], "market-research")
+        # An indefinite noun ("وكيل", not "الوكيل") and "before running it" still mean evaluation.
+        code, r = self.route("أريد اختبار وكيل خدمة العملاء قبل تشغيله في متجري")
+        self.assertEqual(r["skill"], "agent-evaluation")
 
     def test_context_gaps(self):
         code, r = self.route("Automate our support with an agent", "--context", ROOT / "context")
