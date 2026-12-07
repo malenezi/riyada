@@ -202,6 +202,11 @@ def check_registry():
             err(f, f"{n}: needs English and Arabic keywords")
         if not s.get("founder_decisions"):
             err(f, f"{n}: list the decisions only the founder makes")
+        # The router answers in the objective's language, so each outcome and decision needs its Arabic twin.
+        if not s.get("outcome") or not s.get("outcome_ar"):
+            err(f, f"{n}: needs an English and an Arabic outcome")
+        if len(s.get("founder_decisions_ar", [])) != len(s.get("founder_decisions", [])):
+            err(f, f"{n}: founder_decisions_ar must have one Arabic line per founder decision")
 
 
 def check_terminology():

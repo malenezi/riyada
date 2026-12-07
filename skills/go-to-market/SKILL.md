@@ -38,3 +38,5 @@ Use the template in the user's language (`.en.md` or `.ar.md`).
 ## Output
 
 A filled ICP, a positioning and messaging sheet in both languages when the market is bilingual, price logic with the unit-economics check, and a 90-day launch plan with agent tasks and approvals marked.
+
+This skill plans the page, the messages and the offer; it does not build them. For an Arabic or bilingual landing page or interface text, the separate and optional [Bayan](https://github.com/malenezi/bayan) skills build and check them: `arabic-rtl-web` for the page, `arabic-ux-writing` for buttons, errors and forms, and its `bidi_lint` for text direction.

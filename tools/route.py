@@ -83,6 +83,17 @@ def context_gaps(ctx: Path | None, layers: list) -> list:
     return out
 
 
+NO_MATCH = ("No skill matched. Describe the outcome you want (for example a tested idea, a financial "
+            "model, a launch plan, an agent you can trust) or start with founder-context.")
+NO_MATCH_AR = ("لم تطابق أي مهارة. صِف النتيجة التي تريدها (مثل فكرة مختبَرة، أو نموذج مالي، أو خطة إطلاق، "
+               "أو وكيل يمكن الوثوق به)، أو ابدأ بمهارة founder-context.")
+# Arabic labels as in workflows/00-venture-lifecycle.ar.md (stages) and README.ar.md (dimensions).
+STAGE_AR = {"discover": "الاكتشاف", "validate": "التحقق", "design": "التصميم", "build": "البناء",
+            "launch": "الإطلاق", "operate": "التشغيل", "scale": "التوسع"}
+DIMENSION_AR = {"think": "التفكير", "design": "التصميم", "build": "البناء", "operate": "التشغيل",
+                "govern": "الحوكمة", "scale": "التوسع"}
+
+
 def route(objective: str, reg: dict, ctx: Path | None, lang: str, top: int) -> dict:
     text = norm(objective)
     scored = []
@@ -98,8 +109,7 @@ def route(objective: str, reg: dict, ctx: Path | None, lang: str, top: int) -> d
     best_score, best, matched = scored[0]
     if best_score == 0:
         return {"objective": objective, "confident": False,
-                "message": ("No skill matched. Describe the outcome you want (for example a tested idea, a financial "
-                            "model, a launch plan, an agent you can trust) or start with founder-context.")}
+                "message": NO_MATCH_AR if lang == "ar" else NO_MATCH}
     stage = max(stage_scores, key=lambda k: (stage_scores[k], k in best["stages"]))
     if stage_scores[stage] == 0 or stage not in best["stages"]:
         stage = best["stages"][0]
@@ -111,11 +121,11 @@ def route(objective: str, reg: dict, ctx: Path | None, lang: str, top: int) -> d
     gaps = context_gaps(ctx, best["context_layers"])
     return {
         "objective": objective, "confident": best_score >= 2 or len(matched) >= 2,
-        "stage": stage, "dimension": best["dimension"], "outcome": best["outcome"],
+        "stage": stage, "dimension": best["dimension"], "outcome": best["outcome_ar" if lang == "ar" else "outcome"],
         "skill": best["name"], "matched": matched,
         "alternatives": [{"skill": s["name"], "score": sc} for sc, s, _ in scored[1:top] if sc > 0],
         "context": gaps, "templates": templates,
-        "founder_decisions": best["founder_decisions"],
+        "founder_decisions": best["founder_decisions_ar" if lang == "ar" else "founder_decisions"],
         "workflow": wf, "next_workflow": next_wf,
     }
 
@@ -135,7 +145,8 @@ def render(r: dict, lang: str) -> str:
          ["Stage", "Outcome", "Recommended skill", "Context it needs", "Templates to prepare",
           "Decisions only the founder makes", "Workflow", "Next workflow", "Also consider",
           "The router recommends and prepares; it approves nothing."])
-    lines = [f"{L[0]}: {r['stage']} ({r['dimension']})", f"{L[1]}: {r['outcome']}",
+    stage, dim = (STAGE_AR[r["stage"]], DIMENSION_AR[r["dimension"]]) if ar else (r["stage"], r["dimension"])
+    lines = [f"{L[0]}: {stage} ({dim})", f"{L[1]}: {r['outcome']}",
              f"{L[2]}: {r['skill']}  (skills/{r['skill']}/SKILL.md)"]
     if r["alternatives"]:
         lines.append(f"{L[8]}: " + ", ".join(a["skill"] for a in r["alternatives"]))

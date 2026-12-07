@@ -471,6 +471,20 @@ class Router(unittest.TestCase):
         code, r = self.route("أريد اختبار وكيل خدمة العملاء قبل تشغيله في متجري")
         self.assertEqual(r["skill"], "agent-evaluation")
 
+    def test_arabic_answer_is_arabic(self):
+        # Reported from the Academy's companion review: an Arabic objective printed the outcome, the founder's
+        # decisions and the stage in English.
+        latin = re.compile(r"[A-Za-z]{3,}")
+        _, r = self.route("أريد اختبار وكيل خدمة العملاء قبل تشغيله في متجري")
+        self.assertFalse(latin.search(r["outcome"]), r["outcome"])
+        self.assertTrue(r["founder_decisions"])
+        self.assertFalse(any(latin.search(d) for d in r["founder_decisions"]), r["founder_decisions"])
+        text = run(ROUTE, "أريد اختبار وكيل خدمة العملاء قبل تشغيله في متجري").stdout
+        self.assertIn("المرحلة: البناء (الحوكمة)", text)
+        self.assertIn("لم تطابق أي مهارة", run(ROUTE, "ما الطقس اليوم").stdout)
+        _, r = self.route("Is our support agent ready to release?")
+        self.assertTrue(r["outcome"].startswith("A scored evaluation"))
+
     def test_context_gaps(self):
         code, r = self.route("Automate our support with an agent", "--context", ROOT / "context")
         self.assertEqual(r["skill"], "agent-operations")
@@ -503,3 +517,24 @@ class Distribution(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SisterRepositoryHandOffs(unittest.TestCase):
+    """Riyada plans pages and decks; Bayan (optional, separate) builds Arabic and bilingual ones.
+    The hand-off is named where a founder reaches that step, in both languages, and never as a dependency."""
+
+    BAYAN = "https://github.com/malenezi/bayan"
+
+    def test_skills_that_plan_pages_and_decks_name_bayan(self):
+        for skill, bayan_skill in (("go-to-market", "arabic-rtl-web"), ("fundraising", "arabic-html-slides")):
+            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(self.BAYAN, text, skill)
+            self.assertIn(bayan_skill, text, skill)
+            self.assertIn("optional", text, skill)
+
+    def test_workflows_hand_off_in_both_languages(self):
+        for wf in ("02-plan-to-funding", "03-launch-to-traction"):
+            for lang, heading in (("en", "## Arabic and bilingual deliverables"), ("ar", "## المخرجات العربية وثنائية اللغة")):
+                text = (ROOT / "workflows" / f"{wf}.{lang}.md").read_text(encoding="utf-8")
+                self.assertIn(heading, text, (wf, lang))
+                self.assertIn(self.BAYAN, text, (wf, lang))

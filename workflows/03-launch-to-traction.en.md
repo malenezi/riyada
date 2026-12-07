@@ -28,6 +28,10 @@ Ninety days. Ends with a decision to scale, change or stop one channel, based on
 - Testimonials, logos and results are used only with written permission.
 - Marketing messages follow consent and opt-out rules for the country and channel.
 
+## Arabic and bilingual deliverables
+
+Riyada writes the positioning, the messages and the launch plan; it does not build the landing page or the product's interface text. For Arabic or bilingual output, the separate and optional [Bayan](https://github.com/malenezi/bayan) skills build and check them: `arabic-rtl-web` for the landing page, `arabic-ux-writing` for buttons, forms and error messages, and `bidi_lint` for text direction. Every claim on the page still needs the evidence recorded in stage 2.
+
 ## Common failure
 
 Changing several things at once. If message, segment and channel all change in the same week, the funnel cannot say which one mattered.

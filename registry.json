@@ -158,6 +158,7 @@
         "validate"
       ],
       "outcome": "A tested opportunity with its riskiest assumption named and an experiment with a decision rule",
+      "outcome_ar": "فرصة مختبَرة سُمّي فيها أخطر افتراض، وتجربة لها قاعدة قرار",
       "keywords": {
         "en": [
           "opportunit",
@@ -200,6 +201,11 @@
         "Who to contact; every outreach message",
         "The experiment's decision rule and cost ceiling"
       ],
+      "founder_decisions_ar": [
+        "أي مرشح نمضي فيه",
+        "من نتواصل معه، وكل رسالة تواصل",
+        "قاعدة قرار التجربة وسقف كلفتها"
+      ],
       "workflow": "01-idea-to-validation"
     },
     {
@@ -209,6 +215,7 @@
         "validate"
       ],
       "outcome": "A bottom-up, sourced market size and a map of alternatives",
+      "outcome_ar": "حجم سوق محسوب من الأسفل إلى الأعلى وموثَّق المصادر، وخريطة للبدائل",
       "keywords": {
         "en": [
           "market size",
@@ -241,6 +248,10 @@
         "Whether the market is worth pursuing",
         "Which sources to trust when they disagree"
       ],
+      "founder_decisions_ar": [
+        "هل يستحق السوق الدخول",
+        "أي المصادر نعتمد حين تتعارض"
+      ],
       "workflow": "01-idea-to-validation"
     },
     {
@@ -250,6 +261,7 @@
         "design"
       ],
       "outcome": "A business model and a written plan fit for a bank, investor or programme",
+      "outcome_ar": "نموذج عمل وخطة مكتوبة تصلح لبنك أو مستثمر أو برنامج دعم",
       "keywords": {
         "en": [
           "business plan",
@@ -281,6 +293,10 @@
         "The business model to commit to",
         "What the plan asks the reader for"
       ],
+      "founder_decisions_ar": [
+        "نموذج العمل الذي نلتزم به",
+        "ما تطلبه الخطة من قارئها"
+      ],
       "workflow": "02-plan-to-funding"
     },
     {
@@ -291,6 +307,7 @@
         "operate"
       ],
       "outcome": "A monthly model with unit economics, runway, AI operating costs and cost per successful outcome",
+      "outcome_ar": "نموذج شهري يضم اقتصاديات الوحدة، والمدرج، وتكاليف التشغيل بالذكاء الاصطناعي، وكلفة النتيجة الناجحة",
       "keywords": {
         "en": [
           "financial model",
@@ -332,6 +349,10 @@
         "Every assumption in the file and its source",
         "How much runway is enough before raising or cutting"
       ],
+      "founder_decisions_ar": [
+        "كل افتراض في الملف ومصدره",
+        "كم يكفي من المدرج قبل جمع التمويل أو خفض الإنفاق"
+      ],
       "workflow": "02-plan-to-funding"
     },
     {
@@ -342,6 +363,7 @@
         "scale"
       ],
       "outcome": "A round rationale, pitch storyline, investor pipeline and data room",
+      "outcome_ar": "مسوّغ الجولة، وقصة العرض الاستثماري، وقائمة المستثمرين المستهدفين، وغرفة البيانات",
       "keywords": {
         "en": [
           "fundrais",
@@ -381,6 +403,11 @@
         "Every investor contact",
         "Which terms to accept, with an adviser"
       ],
+      "founder_decisions_ar": [
+        "هل نجمع تمويلاً أصلاً، وكم، وبأي شروط",
+        "كل تواصل مع مستثمر",
+        "أي الشروط نقبل، بالتشاور مع مستشار"
+      ],
       "workflow": "02-plan-to-funding"
     },
     {
@@ -390,6 +417,7 @@
         "launch"
       ],
       "outcome": "An ideal customer profile, bilingual positioning, pricing logic and a 90-day launch plan",
+      "outcome_ar": "ملف العميل المثالي، وتموضع باللغتين، ومنطق التسعير، وخطة إطلاق في 90 يوماً",
       "keywords": {
         "en": [
           "go-to-market",
@@ -431,6 +459,11 @@
         "Prices",
         "Every outbound message to real people"
       ],
+      "founder_decisions_ar": [
+        "أي شريحة وأي قناة نلتزم بهما",
+        "الأسعار",
+        "كل رسالة صادرة إلى أشخاص حقيقيين"
+      ],
       "workflow": "03-launch-to-traction"
     },
     {
@@ -440,6 +473,7 @@
         "scale"
       ],
       "outcome": "Scale-readiness checks, quarterly OKRs, an operating cadence and hire-or-automate choices",
+      "outcome_ar": "فحوص الجاهزية للتوسع، وأهداف ونتائج رئيسة فصلية، وإيقاع تشغيل، وقرارات التوظيف أو الأتمتة",
       "keywords": {
         "en": [
           "scale",
@@ -479,6 +513,11 @@
         "Each hire",
         "Which markets to enter"
       ],
+      "founder_decisions_ar": [
+        "هل المنشأة جاهزة للتوسع",
+        "كل تعيين",
+        "أي الأسواق ندخل"
+      ],
       "workflow": null
     },
     {
@@ -489,6 +528,7 @@
         "operate"
       ],
       "outcome": "A checked seven-layer context pack and a CLAUDE.md so agents stop giving generic answers",
+      "outcome_ar": "حزمة سياق مفحوصة من سبع طبقات، وملف CLAUDE.md، حتى يكفّ الوكلاء عن الإجابات العامة",
       "keywords": {
         "en": [
           "context",
@@ -520,6 +560,10 @@
         "Every approval level, limit and approver in layer 6",
         "Who owns and reviews each layer"
       ],
+      "founder_decisions_ar": [
+        "كل مستوى اعتماد وحدّ ومعتمِد في الطبقة السادسة",
+        "من يملك كل طبقة ومن يراجعها"
+      ],
       "workflow": "04-first-agent-in-30-days"
     },
     {
@@ -530,6 +574,7 @@
         "operate"
       ],
       "outcome": "A delegated workflow with role cards, an approval matrix, an SOP and a supervised rollout",
+      "outcome_ar": "مسار عمل مفوَّض ببطاقات أدوار، ومصفوفة اعتماد، وإجراء عمل قياسي، وتشغيل تحت الإشراف",
       "keywords": {
         "en": [
           "automate",
@@ -568,6 +613,11 @@
         "What each agent may do alone, propose or never do",
         "When to widen authority, on evidence"
       ],
+      "founder_decisions_ar": [
+        "أي مسار عمل نفوّضه أولاً",
+        "ما يفعله كل وكيل وحده، وما يقترحه، وما لا يفعله أبداً",
+        "متى نوسّع الصلاحيات، بناءً على الدليل"
+      ],
       "workflow": "04-first-agent-in-30-days"
     },
     {
@@ -578,6 +628,7 @@
         "operate"
       ],
       "outcome": "A scored evaluation with governance probes, cost per successful outcome and a release decision",
+      "outcome_ar": "تقييم بالدرجات يشمل اختبارات الحوكمة وكلفة النتيجة الناجحة وقرار الإطلاق",
       "keywords": {
         "en": [
           "evaluat",
@@ -624,6 +675,10 @@
         "The pass rate and cost ceiling required to release",
         "Whether to release, with a named decider"
       ],
+      "founder_decisions_ar": [
+        "نسبة النجاح وسقف الكلفة المطلوبان للإطلاق",
+        "هل نطلق الوكيل، مع تسمية صاحب القرار"
+      ],
       "workflow": "04-first-agent-in-30-days"
     },
     {
@@ -633,6 +688,7 @@
         "operate"
       ],
       "outcome": "An operating model, decision rights, review records, registers and traceable decisions",
+      "outcome_ar": "نموذج تشغيلي، وصلاحيات قرار، وسجلات مراجعة، وسجلات للمتابعة، وقرارات يمكن تتبّعها",
       "keywords": {
         "en": [
           "operating model",
@@ -676,6 +732,10 @@
       "founder_decisions": [
         "The accountable person for each decision and process",
         "Every significant decision, recorded with its evidence"
+      ],
+      "founder_decisions_ar": [
+        "المسؤول عن كل قرار وكل عملية",
+        "كل قرار مهم، مسجَّلاً مع دليله"
       ],
       "workflow": null
     }
