@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Router (`tools/route.py`): an Arabic objective now gets an Arabic answer throughout. `registry.json` gains `outcome_ar` and `founder_decisions_ar` for all eleven skills (terms from `shared/glossary.md`); stage and dimension print with their Arabic names; the no-match message has an Arabic version. `tools/validate.py` requires the Arabic twin of every outcome and decision. Reported in the Academy's companion review on 6 December 2026; one router test.
 - Hand-off to Bayan where a founder reaches it: `go-to-market` and `fundraising` (SKILL.md) and workflows 2 and 3 (English and Arabic, new section «Arabic and bilingual deliverables») name the Bayan skill that builds and checks an Arabic or bilingual landing page, interface text or deck. Bayan stays separate and optional; two regression tests.
 - `Makefile`: `PY ?= python3` (macOS and Debian/Ubuntu ship no `python` command; `make PY=python` on Windows), and `make check` now runs everything CI runs, including the unit tests, the router samples and the bundle build.
 - `ROADMAP.md`: alignment with the Academy after 1.1 (one scorer, one evidence ladder, one pilot, and the boundaries of the 1.2 maturity assessment and e-commerce pack).
