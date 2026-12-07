@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Hand-off to Bayan where a founder reaches it: `go-to-market` and `fundraising` (SKILL.md) and workflows 2 and 3 (English and Arabic, new section «Arabic and bilingual deliverables») name the Bayan skill that builds and checks an Arabic or bilingual landing page, interface text or deck. Bayan stays separate and optional; two regression tests.
+- `Makefile`: `PY ?= python3` (macOS and Debian/Ubuntu ship no `python` command; `make PY=python` on Windows), and `make check` now runs everything CI runs, including the unit tests, the router samples and the bundle build.
 - `ROADMAP.md`: alignment with the Academy after 1.1 (one scorer, one evidence ladder, one pilot, and the boundaries of the 1.2 maturity assessment and e-commerce pack).
 - README (English and Arabic): the Academy's row now describes it as an open reference (readiness diagnostic, resource hub, Saudi knowledge, boundary scenarios, evidence record), with courses as an optional path.
 - `registry.json`: three Arabic keywords for `agent-evaluation` («اختبار وكيل»، «تقييم وكيل»، «قبل تشغيل»), so an objective with an indefinite noun no longer routes to `agent-operations`; one router test.

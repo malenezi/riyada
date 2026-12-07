@@ -503,3 +503,24 @@ class Distribution(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SisterRepositoryHandOffs(unittest.TestCase):
+    """Riyada plans pages and decks; Bayan (optional, separate) builds Arabic and bilingual ones.
+    The hand-off is named where a founder reaches that step, in both languages, and never as a dependency."""
+
+    BAYAN = "https://github.com/malenezi/bayan"
+
+    def test_skills_that_plan_pages_and_decks_name_bayan(self):
+        for skill, bayan_skill in (("go-to-market", "arabic-rtl-web"), ("fundraising", "arabic-html-slides")):
+            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(self.BAYAN, text, skill)
+            self.assertIn(bayan_skill, text, skill)
+            self.assertIn("optional", text, skill)
+
+    def test_workflows_hand_off_in_both_languages(self):
+        for wf in ("02-plan-to-funding", "03-launch-to-traction"):
+            for lang, heading in (("en", "## Arabic and bilingual deliverables"), ("ar", "## المخرجات العربية وثنائية اللغة")):
+                text = (ROOT / "workflows" / f"{wf}.{lang}.md").read_text(encoding="utf-8")
+                self.assertIn(heading, text, (wf, lang))
+                self.assertIn(self.BAYAN, text, (wf, lang))

@@ -31,6 +31,10 @@ Six to ten weeks of preparation and meetings. Ends with money committed, or with
 - Nothing enters the data room without the founder's review; personal and contract-restricted data are removed first.
 - Legal documents are reviewed by a lawyer before signature. The skills explain; they do not advise.
 
+## Arabic and bilingual deliverables
+
+Riyada writes the deck's storyline and the investor update; it does not produce the finished deck. For an Arabic or bilingual deck, the separate and optional [Bayan](https://github.com/malenezi/bayan) skills build and check it: `arabic-html-slides` for the slides, with the deck profile of its `bidi_lint`, and `arabic-ux-writing` for short investor-facing text. Every number in the deck still comes from the model and the data room.
+
 ## Common failure
 
 Numbers that differ between the deck, the model and the accounts. Run the consistency check at the end of stages 2, 4 and 5.
